@@ -1,0 +1,105 @@
+=== C++20 Symmetric Hash Join with Coroutines ===
+
+Generating test data...
+Generated 10000 employees and 50 departments
+
+=== Performance Test: 1 partitions ===
+[PERF] Data Partitioning took 3ms
+[INFO] Partitioned 10000 and 50 records into 1 partitions
+[INFO] Partition 0: 10000 + 50 records
+[INFO] Total join results: 10000
+[PERF] Partition Processing took 8ms
+[PERF] Symmetric Hash Join took 11ms
+[PERF] Naive Nested Loop Join took 142ms
+[INFO] Naive join found 10000 results
+
+Join Results (showing up to 5 of 10000):
+Employee ID | Employee Name | Dept ID | Department Name | Location
+------------------------------------------------------------------------
+          1 |   Employee_1 |       1 |   Department_1 | New York
+          2 |   Employee_2 |       2 |   Department_2 | London
+          3 |   Employee_3 |       3 |   Department_3 | Tokyo
+          4 |   Employee_4 |       4 |   Department_4 | Sydney
+          5 |   Employee_5 |       5 |   Department_5 | Berlin
+... and 9995 more results
+
+=== Performance Test: 2 partitions ===
+[PERF] Data Partitioning took 2ms
+[INFO] Partitioned 10000 and 50 records into 2 partitions
+[INFO] Partition 0: 5012 + 25 records
+[INFO] Partition 1: 4988 + 25 records
+[INFO] Total join results: 10000
+[PERF] Partition Processing took 5ms
+[PERF] Symmetric Hash Join took 7ms
+[PERF] Naive Nested Loop Join took 143ms
+[INFO] Naive join found 10000 results
+
+=== Performance Test: 4 partitions ===
+[PERF] Data Partitioning took 2ms
+[INFO] Partitioned 10000 and 50 records into 4 partitions
+[INFO] Partition 0: 2503 + 13 records
+[INFO] Partition 1: 2463 + 12 records
+[INFO] Partition 2: 2520 + 13 records
+[INFO] Partition 3: 2514 + 12 records
+[INFO] Total join results: 10000
+[PERF] Partition Processing took 3ms
+[PERF] Symmetric Hash Join took 5ms
+[PERF] Naive Nested Loop Join took 144ms
+[INFO] Naive join found 10000 results
+
+=== Performance Test: 8 partitions ===
+[PERF] Data Partitioning took 2ms
+[INFO] Partitioned 10000 and 50 records into 8 partitions
+[INFO] Partition 0: 1267 + 6 records
+[INFO] Partition 1: 1223 + 6 records
+[INFO] Partition 2: 1261 + 7 records
+[INFO] Partition 3: 1249 + 6 records
+[INFO] Partition 4: 1251 + 6 records
+[INFO] Partition 5: 1244 + 6 records
+[INFO] Partition 6: 1259 + 7 records
+[INFO] Partition 7: 1246 + 6 records
+[INFO] Total join results: 10000
+[PERF] Partition Processing took 2ms
+[PERF] Symmetric Hash Join took 4ms
+[PERF] Naive Nested Loop Join took 145ms
+[INFO] Naive join found 10000 results
+
+=== Edge Case Tests ===
+
+Test: Empty datasets
+[PERF] Data Partitioning took 0ms
+[INFO] Partitioned 0 and 0 records into 2 partitions
+[INFO] Partition 0: 0 + 0 records
+[INFO] Partition 1: 0 + 0 records
+[INFO] Total join results: 0
+[PERF] Partition Processing took 0ms
+[PERF] Symmetric Hash Join took 0ms
+Results: 0 (expected: 0)
+
+Test: No matching records
+[PERF] Data Partitioning took 0ms
+[INFO] Partitioned 2 and 2 records into 2 partitions
+[INFO] Partition 0: 1 + 1 records
+[INFO] Partition 1: 1 + 1 records
+[INFO] Total join results: 0
+[PERF] Partition Processing took 0ms
+[PERF] Symmetric Hash Join took 0ms
+Results: 0 (expected: 0)
+
+Test: All records match
+[PERF] Data Partitioning took 0ms
+[INFO] Partitioned 3 and 1 records into 1 partitions
+[INFO] Partition 0: 3 + 1 records
+[INFO] Total join results: 3
+[PERF] Partition Processing took 0ms
+[PERF] Symmetric Hash Join took 0ms
+Results: 3 (expected: 3)
+
+Join Results (showing up to 10 of 3):
+Employee ID | Employee Name | Dept ID | Department Name | Location
+------------------------------------------------------------------------
+          1 |         Alice |       1 |     Engineering | SF
+          2 |           Bob |       1 |     Engineering | SF
+          3 |       Charlie |       1 |     Engineering | SF
+
+=== All tests completed successfully! ===
